@@ -1,0 +1,30 @@
+{
+	"name": "wallet-api-test-suite",
+	"version": "1.0.0",
+	"description": "Cypress test suite for Wallet API challenge",
+	"main": "index.js",
+	"scripts": {
+		"cypress:open": "cypress open",
+		"cypress:run": "cypress run",
+		"test": "cypress run",
+		"test:headed": "cypress run --headed",
+		"mock:start": "cd mock-server && npm start",
+		"mock:dev": "cd mock-server && npm run dev",
+		"test:with-mock": "npm run mock:start & sleep 3 && npm run test && pkill -f 'node.*server.js'",
+		"test:mock:headed": "npm run mock:start & sleep 3 && npm run test:headed && pkill -f 'node.*server.js'"
+	},
+	"keywords": [
+		"cypress",
+		"api-testing",
+		"wallet-api"
+	],
+	"author": "Test Engineer",
+	"license": "MIT",
+	"devDependencies": {
+		"cypress": "^14.5.0"
+	},
+	"dependencies": {
+		"uuid": "^9.0.1",
+		"axios": "^1.6.0"
+	}
+}
